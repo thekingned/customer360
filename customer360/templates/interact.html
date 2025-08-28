@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<html>
+    <head>
+        <title>Interact & Manage</title>
+    </head>
+    <script>
+        function selectButton(element) {
+            var buttons = element.parentElement.getElementsByClassName("btn");
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+            }
+            element.classList.add("active");
+        }
+        function check_selected(){
+            var dirinput = document.querySelector('input[name="direction"]:checked');
+            var chaninput = document.querySelector('input[name="channel"]:checked');
+            var summary = document.querySelector('textarea[name="summary"]').value;
+
+            if (!dirinput || !chaninput || summary === ""){
+                alert("Please fill all required fields");
+                return false;
+            }
+            return true;
+        }
+    </script>
+    <body>
+        <div class="container text-center" style="background-color: white; width: 700px; padding-bottom: 20px; padding-top: 20px; border-radius: 10px;">
+            <h1>Interact With Your Customers</h1>
+            <form class="form" method="post"  onsubmit="return check_selected()" action="#">
+                {% csrf_token %}
+                <div class="form-group" style="text-align: left;">
+                    <label>Channel</label>
+                    <div class="btn-group" data-toggle="buttons">
+                        {% for channel in channels %}
+                            <label class="btn btn-outline-primary" onclick="selectButton(this)">
+                                <input type="radio" name="channel" value="{{ channel.0 }}" required> {{ channel.1 }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label>Direction</label>
+                    <div class="btn-group" data-toggle="buttons">
+                        {% for direction in directions %}
+                            <label class="btn btn-outline-primary" onclick="selectButton(this)">
+                                <input type="radio" name="direction" value="{{ direction.0 }}" required> {{ direction.1 }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label>Summary</label>
+                    <textarea name="summary" class="form-control"></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">Save Interaction</button>
+                <p>{{ msg }}<p>
+            </form>
+        </div>
+    </body>
+</html>
+{% endblock content %}

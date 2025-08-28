@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<html>
+    <head>
+        <title>Home Page</title>
+    </head>
+    <script>
+        function set_customer() {
+            var cinput = document.querySelector('input[name="selected_customers"]:checked');
+            if (cinput) {
+                cid = cinput.value;
+                window.location = "/interact/" + cid;
+            }
+            else {
+                alert("Please select a customer.");
+            }
+        }
+    </script>
+    <body>
+        <div class="container text-center" style="background-color: white; padding-bottom: 20px; padding-top: 20px; padding-left: 40px; padding-right: 40px; border-radius: 10px;">
+            <h1><b>Welcome to Customer 360</b></h1>
+            <h4>Interact and Manage Your Customers</h4>
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Select</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for customer in customers %}
+                        <tr>
+                            <td><input type="radio" name="selected_customers" value="{{ customer.id }}"></td>
+                            <td>{{ customer.first_name }}</td>
+                            <td>{{ customer.last_name }}</td>
+                            <td>{{ customer.email }}</td>
+                            <td>{{ customer.phone }}</td>
+                            <td>{{ customer.address }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <button type="button" class="btn btn-primary" onclick="set_customer()">Interact With Customer</button>
+        </div>
+    </body>
+</html>
+{% endblock %}

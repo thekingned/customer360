@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<html>
+    <div class="container text-center" style="background-color: white; width: 900px; padding-bottom: 20px; padding-top: 20px; border-radius: 10px;">
+        <body>
+            <h1> Interactions In The Last 30 Days </h1>
+            {% if not interactions %}
+                <p>No interactions found.</p>
+            {% else %}
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Channel</th>
+                            <th>Direction</th>
+                            <th>Summary</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for interaction in interactions %}
+                            <tr>
+                                <td>{{ interaction.date }}</td>
+                                <td>{{ interaction.channel }}</td>
+                                <td>{{ interaction.direction }}</td>
+                                <td>{{ interaction.summary }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <h4> Total : {{ count }}</h4>
+            {% endif %}
+        </body>
+    </div>
+</html>
+{% endblock %}

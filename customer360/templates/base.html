@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    </head> 
+    <body style="background-color: #051e34; margin: 0;">
+        <!-- First Navbar with centered brand -->
+        <nav class="navbar navbar-light" style="background-color: rgb(59, 84, 166); margin-bottom: 0;">
+            <div class="container text-center">
+                <a href="/" style="color: whitesmoke; font-weight: bold; font-size: 24px; padding-top: 0.3125rem; padding-bottom: 0.3125rem;">Customer 360</a>
+            </div>
+        </nav>
+
+        <!-- Second Navbar with centered nav items -->
+        <nav class="navbar" style="background-color: rgb(39, 57, 98); margin-top: 0;">
+            <div class="container text-center">
+                <ul class="nav navbar-nav" style="display: inline-block; float: none;">
+                    <li style="margin: 0 20px;">
+                        <a style="color: whitesmoke; font-weight: bold;" href="/">Home</a>
+                    </li>
+                    <li style="margin: 0 20px;">
+                        <a style="color: whitesmoke; font-weight: bold;" href="/create">New Customer</a>
+                    </li>
+                    <li style="margin: 0 20px;">
+                        <a style="color: whitesmoke; font-weight: bold;" href="/summary">Summary</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </body>
+    {% block content %}
+    {% endblock %}
+</html>

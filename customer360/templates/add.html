@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<html>
+    <head>
+        <title>Add New Customer</title>
+    </head>
+    <body>
+        <div class="container text-center" style="background-color: white; width: 700px; padding-bottom: 20px; padding-top: 20px; border-radius: 10px;">
+            <h2><b>Add a New Customer</b></h2>
+            <form method="POST" action="/create/">
+                {% csrf_token %}
+                <div class="form-group" style="text-align: left;">
+                    <label for="first_name">First Name:</label> 
+                    <input type="text" id="first_name" class="form-control" name="first_name" required> 
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label for="last_name">Last Name:</label> 
+                    <input type="text" id="last_name" class="form-control" name="last_name" required> 
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label for="email">Email:</label> 
+                    <input type="email" id="email" class="form-control" name="email" required> 
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label for="phone">Phone Number:</label> 
+                    <input type="text" id="phone" class="form-control" name="phone" required> 
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label for="address">Address:</label> 
+                    <input type="text" id="address" class="form-control" name="address" required> 
+                </div>
+                <button type="submit" class="btn btn-success">Add Customer</button>
+                <p> {{ msg }} </p>
+            </form>
+        </div>
+    </body>
+</html>
+{% endblock %}
